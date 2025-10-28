@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovyX - Tecnologia e Inovação</title>
+  <meta name="description" content="NovyX — tecnologia, inovação e produtos selecionados. Fundador: Richard. Mais de 977 clientes satisfeitos." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071018; /* muito escuro */
+      --card:#0b1a22;
+      --neon:#00f0e0; /* cor principal inspirada no logo */
+      --neon-2:#08b6ff;
+      --muted:#97a6b3;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,240,224,0.05), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(8,182,255,0.03), transparent),
+                  var(--bg);
+      color:#e6f6f3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 16px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{width:100%;max-width:var(--maxw)}
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:14px;
+    }
+    .logo{
+      font-weight:800;font-size:34px;letter-spacing:1px;color:var(--neon);
+      text-shadow:0 4px 18px rgba(0,240,224,0.12), 0 0 32px rgba(0,240,224,0.06);
+    }
+    .logo span{color:var(--neon-2)}
+
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{color:var(--neon);background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent)}
+
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);padding:28px;display:flex;gap:24px;align-items:center;margin-bottom:22px;box-shadow:0 6px 30px rgba(0,0,0,0.6);
+    }
+    .hero-left{flex:1}
+    .kicker{color:var(--neon);font-weight:700;display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,240,224,0.04);margin-bottom:12px}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:10px;line-height:1.5}
+
+    .founder{
+      margin-top:16px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:12px;border:1px solid rgba(255,255,255,0.02);display:flex;gap:12px;align-items:center
+    }
+    .avatar{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--neon),var(--neon-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#001;box-shadow:0 6px 22px rgba(0,240,224,0.08)}
+    .founder div small{display:block;color:var(--muted)}
+
+    /* produtos */
+    .products{margin-top:18px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:620px){.hero{flex-direction:column}.grid{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .card h3{margin:0;font-size:15px;color:#e9fffb}
+    .card p{margin:8px 0 12px;color:var(--muted);font-size:13px}
+    .btn-buy{display:inline-block;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:700;background:linear-gradient(90deg,var(--neon),var(--neon-2));color:#001}
+    .disclaimer{font-size:12px;color:var(--muted);margin-top:10px}
+
+    footer{margin-top:28px;color:var(--muted);text-align:center;font-size:13px}
+
+    /* small utilities */
+    .search-bar{display:flex;gap:8px}
+    .search-bar input{flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .search-bar button{padding:8px 12px;border-radius:10px;border:0;background:var(--neon);color:#001;font-weight:700}
+
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">Novy<span>X</span></div>
+        <div style="font-size:13px;color:var(--muted)">Tecnologia & Afiliados</div>
+      </div>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+      <div class="hero-left">
+        <div class="kicker">NovyX</div>
+        <h1>Inovação em tecnologia — produtos selecionados para você</h1>
+        <p class="lead">A NovyX é uma loja de tecnologia fundada por <strong>Richard</strong>. Nosso propósito é conectar você às melhores opções em smartphones, acessórios e gadgets, com curadoria especialista e recomendações confiáveis. Com mais de <strong>977 clientes satisfeitos</strong>, Richard construiu a NovyX com foco em qualidade, bom preço e transparência.</p>
+
+        <div class="founder">
+          <div class="avatar">R</div>
+          <div>
+            <strong>Richard — Fundador</strong>
+            <small>Fundador e curador principal. Mais de 977 clientes satisfeitos. Paixão por tecnologia e atendimento personalizado.</small>
+          </div>
+        </div>
+
+        <p class="disclaimer">Aviso: os produtos na seção abaixo são oferecidos via links de afiliado da Amazon. Se você comprar por esses links, a NovyX pode receber uma comissão sem custo adicional para você.</p>
+      </div>
+
+      <div style="width:320px;">
+        <div style="background:linear-gradient(180deg, rgba(0,240,224,0.03), transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)">
+          <h3 style="margin:0 0 8px;color:var(--neon)">Novidades</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px">Ofertas diárias selecionadas. Confira a seção de produtos para ver os melhores achados do mês.</p>
+          <div style="margin-top:12px;text-align:right"><a href="#produtos" class="btn-buy">Ver Produtos</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="produtos" class="products">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <h2 style="margin:0">Produtos</h2>
+          <div style="color:var(--muted);font-size:13px">Clique em "Comprar" para abrir o link de afiliado na Amazon.</div>
+        </div>
+        <div class="search-bar" style="max-width:420px">
+          <input id="search" placeholder="Buscar produto..." aria-label="buscar" />
+          <button onclick="filterProducts()">Buscar</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid">
+
+        <!-- Cards gerados -->
+
+        <div class="card" data-title="Smartphone Xiaomi POCO X7 Pro 5G, 12 GB+512 GB cinza">
+          <h3>Smartphone Xiaomi POCO X7 Pro 5G, 12 GB+512 GB — Cinza</h3>
+          <p>Alto desempenho com muita memória e conectividade 5G.</p>
+          <a class="btn-buy" href="https://amzn.to/4hmJDtK" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Smartphone Xiaomi POCO X6 Pro 5G, 12 GB+512 GB cinza">
+          <h3>Smartphone Xiaomi POCO X6 Pro 5G, 12 GB+512 GB — Cinza</h3>
+          <p>Desempenho topo de linha e câmera avançada.</p>
+          <a class="btn-buy" href="https://amzn.to/4708Lmw" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Smartphone Motorola Moto g05-128GB 12GB">
+          <h3>Smartphone Motorola Moto g05 — 128GB / 12GB</h3>
+          <p>Câmera 50MP com AI e bateria de 5200 mAh.</p>
+          <a class="btn-buy" href="https://amzn.to/49dLjn6" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Celular Samsung Galaxy A17 5G, 256GB, 8GB">
+          <h3>Samsung Galaxy A17 5G — 256GB / 8GB</h3>
+          <p>Tela 6.7" e boa autonomia.</p>
+          <a class="btn-buy" href="https://amzn.to/4njzDmp" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Celular Samsung Galaxy A16, 256GB + 8GB RAM">
+          <h3>Samsung Galaxy A16 — 256GB / 8GB</h3>
+          <p>NFC, IP54 e bateria de 5000 mAh.</p>
+          <a class="btn-buy" href="https://amzn.to/3JnrOOv" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Smartphone Xiaomi Redmi Note 14 Midnight Black">
+          <h3>Xiaomi Redmi Note 14 — 8GB / 256GB — Preto</h3>
+          <p>Ótima relação custo-benefício e performance.</p>
+          <a class="btn-buy" href="https://amzn.to/3KYSEgp" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Apple iPhone 14 (128 GB)">
+          <h3>Apple iPhone 14 — 128GB</h3>
+          <p>Desempenho e ecossistema Apple.</p>
+          <a class="btn-buy" href="https://amzn.to/3KTuMLh" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Carregador Portátil Power Bank Universal 10000mAh">
+          <h3>Power Bank Universal 10000mAh</h3>
+          <p>4 cabos integrados (Micro USB, USB-C e iOS) — compacto.</p>
+          <a class="btn-buy" href="https://amzn.to/47oVdQv" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Cabo USB-C para USB-C 2 Metros 100W">
+          <h3>Cabo USB‑C para USB‑C 2m 100W</h3>
+          <p>Carregamento rápido, nylon trançado resistente.</p>
+          <a class="btn-buy" href="https://amzn.to/3L6m3oR" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Carregador Turbo Fonte 30W +Cabo Tipo C 1M">
+          <h3>Carregador Turbo 30W + Cabo Tipo C 1M</h3>
+          <p>Compatível com iPhone, Samsung, Motorola — homologado Anatel.</p>
+          <a class="btn-buy" href="https://amzn.to/4hm3rx6" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Fone de Ouvido Sem Fio Gm2 Pro Max (XT53)">
+          <h3>Fone Sem Fio GM2 Pro Max (XT53)</h3>
+          <p>Fone Bluetooth gamer com graves potentes e visor de bateria.</p>
+          <a class="btn-buy" href="https://amzn.to/4ql13el" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Fone De Ouvido Sem Fio Bluetooth 5.4 Linha A'Gold">
+          <h3>Fone Bluetooth 5.4 — Linha A'Gold</h3>
+          <p>Cancelamento de ruído e 16h de bateria.</p>
+          <a class="btn-buy" href="https://amzn.to/47zmi4B" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Kit Mobilador Com Headset Gamer Teclado Led e Mouse">
+          <h3>Kit Gamer — Headset, Teclado LED, Mouse</h3>
+          <p>Completo para quem joga ou trabalha com produtividade.</p>
+          <a class="btn-buy" href="https://amzn.to/3L6mm2Z" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Kit Mobilador Teclado Com Teclas Destacadas Vermelha">
+          <h3>Kit Teclado + Mouse + Pad + Suporte</h3>
+          <p>Teclas destacadas e iluminação 7 cores.</p>
+          <a class="btn-buy" href="https://amzn.to/48AOo0p" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Kit Teclado e Mouse Gamer LED Lehmox LEY-2074">
+          <h3>Teclado e Mouse Gamer LED Lehmox LEY-2074</h3>
+          <p>Iluminação RGB e plug & play USB.</p>
+          <a class="btn-buy" href="https://amzn.to/3LksFA2" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Smartwatch PEJE Relógio Smartwatch">
+          <h3>Smartwatch PEJE — Tela 1.28"</h3>
+          <p>IP68, chamadas Bluetooth, 123+ modos esportivos.</p>
+          <a class="btn-buy" href="https://amzn.to/3Lihbgx" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Smartwatch Relógio Inteligente My Watch I Fit Haiz">
+          <h3>Smartwatch My Watch I Fit Haiz</h3>
+          <p>Full touch, resistente à água, notificações e chamadas.</p>
+          <a class="btn-buy" href="https://amzn.to/4qwA6Er" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="DIVENT-Tablet 3 em 1">
+          <h3>DIVENT - Tablet 3 em 1 (10.1")</h3>
+          <p>16GB RAM + 512GB ROM, Android 14, 8800mAh — pacote com teclado e capa.</p>
+          <a class="btn-buy" href="https://amzn.to/433HbT4" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Galaxy Tab S10 Lite, 128GB">
+          <h3>Galaxy Tab S10 Lite — 128GB</h3>
+          <p>Tela 10.9" e design fino.</p>
+          <a class="btn-buy" href="https://amzn.to/4nwtbbL" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Apple iPhone 13 (256 GB)">
+          <h3>Apple iPhone 13 — 256GB</h3>
+          <p>Clássico e potente — ótimo custo-benefício em promoções.</p>
+          <a class="btn-buy" href="https://amzn.to/4oLnZSx" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Smartphone Xiaomi POCO C65 8GB+256GB">
+          <h3>Smartphone Xiaomi POCO C65 — 8GB / 256GB</h3>
+          <p>Modelo recente com bom desempenho para o dia a dia.</p>
+          <a class="btn-buy" href="https://amzn.to/4nJVCDn" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+        <div class="card" data-title="Smartphone Motorola Edge 60 Fusion 5G">
+          <h3>Motorola Edge 60 Fusion 5G — 256GB / 16GB</h3>
+          <p>Câmera Sony 50MP, IP68 e muito desempenho.</p>
+          <a class="btn-buy" href="https://amzn.to/43EpBVI" target="_blank" rel="noopener noreferrer">Comprar</a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer id="contato">
+      <div style="max-width:800px;margin:0 auto">
+        <p>NovyX • Fundador: Richard • Mais de 977 clientes satisfeitos.</p>
+        <p style="color:var(--muted);font-size:12px">© <span id="year"></span> NovyX. Todos os direitos reservados. Produtos vendidos por terceiros via links de afiliado da Amazon.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function filterProducts(){
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const cards = Array.from(document.querySelectorAll('#grid .card'));
+      if(!q){cards.forEach(c=>c.style.display='block');return}
+      cards.forEach(c=>{
+        const title = c.getAttribute('data-title').toLowerCase();
+        c.style.display = title.includes(q)?'block':'none';
+      })
+    }
+
+    // Smooth scroll for nav
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const el = document.querySelector(this.getAttribute('href'));
+        if(!el) return;
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      })
+    })
+  </script>
+</body>
+</html>
